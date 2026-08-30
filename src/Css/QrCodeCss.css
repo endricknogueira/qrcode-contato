@@ -1,0 +1,395 @@
+/* CONFIGURAÇÕES GERAIS */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+}
+
+/* HOME - ESTRUTURA PRINCIPAL */
+.home-container {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ____________________________________________________________________________ */
+/* LADO ESQUERDO */
+.home-left {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  padding: 40px;
+}
+
+/* TÍTULO PRINCIPAL */
+.home-title {
+  margin: 0;
+  color: #243b64;
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* CONTAINER DA ANIMAÇÃO */
+.qr-card-animation {
+  animation: floating 4s ease-in-out infinite;
+}
+
+/* CARD DO QR CODE */
+.qr-preview-card {
+  width: 320px;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid #03214d;
+  box-shadow: 0 20px 20px rgba(71, 71, 71, 0.5);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  cursor: pointer;
+}
+
+/* HOVER DO CARD */
+.qr-preview-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 28px 55px rgba(0, 0, 0, 0.18);
+}
+
+/* IMAGEM DO QR CODE */
+.qr-preview-card img {
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.qr-preview-card:hover img {
+  transform: scale(1.03);
+}
+
+/* ANIMAÇÃO DE FLUTUAÇÃO */
+@keyframes floating {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ____________________________________________________________________________ */
+/* LADO DIREITO */
+.home-right {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 60px;
+}
+
+/* TÍTULO DO FORMULÁRIO */
+.form-title {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 0 30px;
+  color: #243b64;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* FORMULÁRIO */
+.contact-form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* GRUPO DE CAMPOS */
+.contact-form > div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* LABEL */
+.contact-form label {
+  color: #374151;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+/* INPUTS */
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #d8dce2;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #243b64;
+  font-size: 15px;
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* INPUT EM FOCO */
+.form-input:focus {
+  border-color: #243b64;
+  box-shadow: 0 0 0 3px rgba(36, 59, 100, 0.08);
+}
+
+/* PLACEHOLDER */
+.form-input::placeholder {
+  color: #a0a6af;
+}
+
+/* INPUT TYPE NUMBER */
+.form-input[type="number"] {
+  appearance: textfield;
+}
+
+.form-input[type="number"]::-webkit-inner-spin-button,
+.form-input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* BOTÃO GERAR QR CODE */
+.generate-button {
+  width: 100%;
+  margin-top: 8px;
+  padding: 13px 20px;
+  border: 1px solid #d5d9df;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #243b64;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* HOVER DO BOTÃO */
+.generate-button:not(:disabled):hover {
+  background: #243b64;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(36, 59, 100, 0.15);
+}
+
+/* CLIQUE DO BOTÃO */
+.generate-button:active {
+  transform: translateY(0);
+}
+
+/* BOTÃO DESABILITADO */
+.generate-button:disabled {
+  background: #e5e7eb;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ____________________________________________________________________________ */
+/* DIALOG QR CODE */
+.qr-dialog {
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1px solid #e1e4e8;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+/* CABEÇALHO NATIVO DO PRIMEREACT */
+.qr-dialog .p-dialog-header {
+  padding: 22px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.qr-dialog .p-dialog-title {
+  color: #243b64;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* BOTÃO X */
+.qr-dialog .p-dialog-header-icon {
+  width: 32px;
+  height: 32px;
+  color: #b8bdc5;
+  border-radius: 50%;
+}
+
+.qr-dialog .p-dialog-header-icon:hover {
+  background: #f1f3f5;
+  color: #7d8490;
+}
+
+/* CORPO */
+.qr-dialog-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+}
+
+.qr-dialog-image {
+  width: 280px;
+  height: 280px;
+  object-fit: contain;
+}
+
+/* RODAPÉ */
+.qr-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 24px;
+  border-top: 1px solid #eeeeee;
+  background: #fafafa;
+}
+
+/* BOTÕES */
+.qr-dialog-button {
+  min-width: 100px;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* FECHAR */
+.qr-dialog-button-close {
+  border: 1px solid #d8dce2;
+  background: #ffffff;
+  color: #e91e1e;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.qr-dialog-button-close:hover {
+  background: #e91e1e;
+  border-color: #c7ccd3;
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+/* BAIXAR */
+.qr-dialog-button-download {
+  color: #ffffff;
+  border: 1px solid #d5d9df;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #243b64;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.qr-dialog-button-download:hover {
+  background: #1c3154;
+  border-color: #1c3154;
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+/* ____________________________________________________________________________ */
+/* RESPONSIVIDADE - TABLET E CELULAR */
+@media (max-width: 900px) {
+  .home-container {
+    grid-template-columns: 1fr;
+  }
+
+  .home-left,
+  .home-right {
+    min-height: auto;
+
+    padding: 60px 30px;
+  }
+
+  .home-left {
+    padding-bottom: 30px;
+  }
+
+  .home-right {
+    padding-top: 30px;
+  }
+}
+
+/* RESPONSIVIDADE - CELULAR */
+@media (max-width: 500px) {
+  .home-title {
+    font-size: 26px;
+  }
+
+  .form-title {
+    font-size: 24px;
+  }
+
+  .qr-preview-card {
+    width: 280px;
+    height: 280px;
+  }
+
+  .qr-preview-card img {
+    width: 190px;
+    height: 190px;
+  }
+
+  .home-left,
+  .home-right {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
